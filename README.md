@@ -9,6 +9,9 @@ Official benchmark specification for:
 
 This repository releases the complete **EquaSAR-48** benchmark prompts, public Sentinel-1 / Sen1Floods11 / OpenSARShip 2.0 dataset manifests, typed GRD/SLC operator JSON schemas, verifier threshold specification, and evaluated LLM configurations. *(The PhysSAR verifier and agent implementation source code remains private pending institutional clearance.)*
 
+![EquaSAR-48 Study Sites and Sentinel-1 VV Backscatter Thumbnails](assets/equasar48_sites_overview.png)
+*Geographic footprints of the 8 EquaSAR-48 tropical Sentinel-1 IW GRDH master stacks (`20.48 × 20.48 km`, 10 m spacing) across Singapore, Johor (Malaysia), and Batam (Indonesia), paired with their calibrated VV monsoon ascending backscatter imagery.*
+
 ---
 
 ## Repository Contents
