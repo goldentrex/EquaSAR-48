@@ -23,7 +23,22 @@ This repository releases the complete **EquaSAR-48** benchmark prompts, public S
 
 ---
 
-## Public Data Sources
+## Preprocessed Dataset Download (Google Drive)
+
+All **8 EquaSAR-48 tropical site stacks** (`2048 × 2048` at 10 m UTM spacing, ~479 MB total — derived from open Copernicus Sentinel-1 IW GRDH, Copernicus DEM GLO-30, and ESA WorldCover 10 m v200) are hosted publicly on Google Drive:
+
+- **Google Drive folder:** https://drive.google.com/drive/folders/1qW7HwVs2cUrpBzCYRzMVY9S3LzBW5Rnn
+
+Each `<SITE>.npz` archive contains:
+- `dn_vv_{asc,desc}_{dry,monsoon}` & `dn_vh_{asc,desc}_{dry,monsoon}`: `(2048, 2048)` `uint16` Sentinel-1 GRDH digital numbers
+- `cal_db_{asc,desc}_{dry,monsoon}`: scalar `float32` calibration constant (linear $\sigma^0 = \mathrm{DN}^2 \cdot 10^{\mathrm{cal\_db}/10}$)
+- `dem_m`: `(2048, 2048)` `float32` Copernicus DEM GLO-30 elevation (m)
+- `worldcover`: `(2048, 2048)` `uint8` ESA WorldCover 10 m v200 land-cover class map
+- `utm_bounds`, `wgs_bbox`: `(4,)` `float64` spatial extents
+
+---
+
+## Original Public Data Sources
 
 All imagery referenced in the manifests is publicly available:
 
