@@ -1,0 +1,89 @@
+{
+  "description": "Typed PipelineDAG JSON schema and operator catalog for EquaSAR-48 (6 GRD operators + 3 SLC-only operators invalid on GRD).",
+  "grd_operators": [
+    "RadiometricCalibration",
+    "Multilook",
+    "SpeckleFilter",
+    "TerrainCorrection",
+    "WaterDelineation",
+    "CFARDetection"
+  ],
+  "slc_only_operators_invalid_on_grd": [
+    "PolarimetricMatrices",
+    "PolarimetricDecomposition",
+    "InSARCoherence"
+  ],
+  "canonical_grd_order": [
+    "RadiometricCalibration",
+    "Multilook",
+    "SpeckleFilter",
+    "TerrainCorrection",
+    "WaterDelineation / CFARDetection"
+  ],
+  "pipeline_dag_json_schema": {
+    "$defs": {
+      "OperatorName": {
+        "description": "Supported microwave processing primitives (mapped to both SNAP GPT XML & Python/GDAL).",
+        "enum": [
+          "RadiometricCalibration",
+          "Multilook",
+          "SpeckleFilter",
+          "PolarimetricMatrices",
+          "PolarimetricDecomposition",
+          "InSARCoherence",
+          "TerrainCorrection",
+          "WaterDelineation",
+          "CFARDetection",
+          "TargetDiscrimination"
+        ],
+        "title": "OperatorName",
+        "type": "string"
+      },
+      "OperatorStep": {
+        "description": "A single node in the executable SAR processing DAG.",
+        "properties": {
+          "step_id": {
+            "title": "Step Id",
+            "type": "string"
+          },
+          "operator": {
+            "$ref": "#/$defs/OperatorName"
+          },
+          "params": {
+            "additionalProperties": true,
+            "title": "Params",
+            "type": "object"
+          }
+        },
+        "required": [
+          "step_id",
+          "operator"
+        ],
+        "title": "OperatorStep",
+        "type": "object"
+      }
+    },
+    "description": "Structured processing pipeline emitted by the Autonomous Task Planner.",
+    "properties": {
+      "hypothesis": {
+        "description": "Physical hypothesis and rationale for operator/parameter choices.",
+        "title": "Hypothesis",
+        "type": "string"
+      },
+      "steps": {
+        "items": {
+          "$ref": "#/$defs/OperatorStep"
+        },
+        "minItems": 1,
+        "title": "Steps",
+        "type": "array"
+      }
+    },
+    "required": [
+      "hypothesis",
+      "steps"
+    ],
+    "title": "PipelineDAG",
+    "type": "object"
+  }
+}

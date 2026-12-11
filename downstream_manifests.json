@@ -1,0 +1,63 @@
+{
+  "sen1floods11": {
+    "source": "https://github.com/cloudtostreet/Sen1Floods11",
+    "dev_calibration_split": {
+      "split_csv": "splits/flood_handlabeled/flood_valid_data.csv",
+      "filter_rule": "First 16 rows with prefix in {Mekong, Sri-Lanka, India} retaining chips with >=70% valid (label != -1) pixels (yields 10 chips).",
+      "n_chips": 10
+    },
+    "heldout_test_split": {
+      "n_chips": 25,
+      "chip_ids": [
+        "India_900498",
+        "India_591317",
+        "India_747992",
+        "India_79637",
+        "India_952728",
+        "India_828067",
+        "India_570384",
+        "India_80221",
+        "India_1018327",
+        "India_592446",
+        "India_772630",
+        "India_631692",
+        "India_399883",
+        "Mekong_333434",
+        "Mekong_1443339",
+        "Mekong_382276",
+        "Mekong_424793",
+        "Sri-Lanka_117737",
+        "Sri-Lanka_1049830",
+        "Sri-Lanka_534068",
+        "Sri-Lanka_922192",
+        "Sri-Lanka_377277",
+        "Sri-Lanka_649970",
+        "Sri-Lanka_849649",
+        "Sri-Lanka_713926"
+      ]
+    }
+  },
+  "opensarship2_singapore_strait": {
+    "source": "OpenSARShip 2.0 (Li et al., 2017; Huang et al., 2018) + Copernicus Sentinel-1 IW GRDH",
+    "n_windows": 4,
+    "total_ais_references": 431,
+    "total_sea_area_km2": 1097.2,
+    "match_radius_m": 120,
+    "nominal_pfa": 1e-05,
+    "sentinel1_scene_ids": [
+      "S1A_IW_GRDH_1SDV_20150627T224728_20150627T224757_006565_008BD1",
+      "S1A_IW_GRDH_1SDV_20160328T112449_20160328T112514_010568_00FB6C",
+      "S1A_IW_GRDH_1SDV_20160609T224735_20160609T224804_011640_011CF2",
+      "S1A_IW_GRDH_1SDV_20160703T224737_20160703T224806_011990_012809"
+    ],
+    "window_details": []
+  },
+  "known_empty_cfar_simulation": {
+    "clutter_law": "Weibull(shape=2.0, scale=1.0)",
+    "n_trials": 12,
+    "cells_per_trial": 215296,
+    "total_cells": 2583552,
+    "nominal_pfa": 0.0001,
+    "correlated_field_kernel": "sigma=1.0 px L2-normalized Gaussian kernel mapped via probability-integral transform to marginal Weibull(2,1)"
+  }
+}

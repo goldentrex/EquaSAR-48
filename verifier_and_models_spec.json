@@ -1,0 +1,173 @@
+{
+  "verifier_bounds": {
+    "baseline_bounds": {
+      "mean_bias_tol": 0.08,
+      "ks_stat_tol": 0.12,
+      "kl_div_tol": 0.12,
+      "spatial_acf_tol": 0.12,
+      "min_enl_gain_ratio": 1.6,
+      "edge_retention_floor": null,
+      "clutter_ks_tol": 0.14
+    },
+    "dev_calibrated_bounds": {
+      "mean_bias_tol": 0.06,
+      "ks_stat_tol": 0.11,
+      "kl_div_tol": 0.11,
+      "spatial_acf_tol": 0.12,
+      "min_enl_gain_ratio": 1.65,
+      "edge_retention_floor": 0.5,
+      "clutter_ks_tol": 0.13
+    },
+    "radiometry": {
+      "require_positive_finite": true,
+      "saturation_flag_db": 30.0
+    },
+    "ratio_kl_bins": 80,
+    "ratio_truncation_interval": "[1e-4, max(2.5, q_0.995)] with Q floored at 1e-12 and renormalized on the same interval",
+    "ratio_acf_lags": [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        -3
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "edge_kappa_min_pairs": 64,
+    "edge_kappa_linear_caps": {
+      "equasar48_port_heavy": 1000.0,
+      "sen1floods11_rural": 100.0
+    },
+    "terrain_overlap_rule": "flag if |D cap M| > 0.05*|D| or (|D cap M| > 0.05*|M| and |D cap M| >= 2 px) for |M| >= 10",
+    "terrain_tie_breaker_m": 1e-06
+  },
+  "dev_and_oos_simulation_specs": {
+    "dev_synthetic_60": {
+      "L": [
+        2.5,
+        4.4,
+        6.0
+      ],
+      "sigma": [
+        0.0,
+        0.75,
+        0.85
+      ],
+      "contrast": [
+        2.5,
+        8.0
+      ],
+      "angles_deg": "0..60",
+      "n_scenes": 60
+    },
+    "dev_clutter_40": {
+      "n_scenes": 40,
+      "K_shape_nu_range": [
+        1.8,
+        6.0
+      ],
+      "L": 4.4,
+      "sigma": 0.7
+    },
+    "oos_sharp_step_48": {
+      "seed": 20270501,
+      "size": [
+        256,
+        256
+      ],
+      "L": [
+        3.0,
+        4.4
+      ],
+      "sigma": [
+        0.0,
+        0.75
+      ],
+      "contrast": [
+        3.0,
+        6.0
+      ],
+      "angles_deg": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75
+      ]
+    }
+  },
+  "evaluated_llm_backbones": [
+    {
+      "name": "Qwen2.5-Coder-32B",
+      "runtime": "Ollama (local)",
+      "model_id": "qwen2.5-coder:32b",
+      "temperature": 0.0,
+      "json_mode": true,
+      "thinking": false
+    },
+    {
+      "name": "Qwen3.8-27B",
+      "runtime": "Ollama (local)",
+      "model_id": "qwen3.8:27b",
+      "temperature": 0.0,
+      "json_mode": true,
+      "thinking": false
+    },
+    {
+      "name": "Hermes 4 70B",
+      "runtime": "Ollama (local)",
+      "model_id": "hf.co/bartowski/NousResearch_Hermes-4-70B-GGUF:Q4_K_M",
+      "temperature": 0.0,
+      "json_mode": true,
+      "thinking": false
+    },
+    {
+      "name": "DeepSeek-R1-32B",
+      "runtime": "Ollama (local)",
+      "model_id": "deepseek-r1:32b",
+      "temperature": 0.0,
+      "json_mode": false,
+      "thinking": true
+    },
+    {
+      "name": "Mistral-Small-3.2-24B",
+      "runtime": "Ollama (local)",
+      "model_id": "mistral-small3.2:24b",
+      "temperature": 0.0,
+      "json_mode": true,
+      "thinking": false
+    },
+    {
+      "name": "Gemini 3.5 Flash-Lite",
+      "runtime": "Google Gemini API",
+      "model_id": "gemini-3.5-flash-lite",
+      "temperature": "API default",
+      "json_mode": true
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "runtime": "Google Gemini API",
+      "model_id": "gemini-4-hydrogen",
+      "temperature": "API default",
+      "json_mode": true
+    }
+  ]
+}
