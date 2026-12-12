@@ -1,5 +1,7 @@
 # EquaSAR-48: Benchmark Prompts, Dataset Manifests, and Typed Operator Schemas
 
+**Current version: v2.0** (v1.0 is superseded, see [Versions](#versions))
+
 Official benchmark specification for:
 
 > **Physics Verification and Calibration for LLM-Generated SAR Workflows**  
@@ -7,10 +9,10 @@ Official benchmark specification for:
 > *Microwave Laboratory, Department of Electrical and Computer Engineering, National University of Singapore*  
 > Submitted to IEEE IGARSS 2027
 
-This repository releases the complete **EquaSAR-48** benchmark prompts, public Sentinel-1 / Sen1Floods11 / OpenSARShip 2.0 dataset manifests, typed GRD/SLC operator JSON schemas, verifier threshold specification, and evaluated LLM configurations. *(The PhysSAR verifier and agent implementation source code remains private pending institutional clearance.)*
+This repository releases the **EquaSAR-48** benchmark prompts, the public Sentinel-1 / Sen1Floods11 / OpenSARShip 2.0 dataset manifests, typed GRD/SLC operator JSON schemas, the verifier threshold specification, and the evaluated LLM configurations. *(The PhysSAR verifier and agent source code remains private pending institutional clearance.)*
 
-![EquaSAR-48 Study Sites and Sentinel-1 VV Backscatter Thumbnails](assets/equasar48_sites_overview.png)
-*Geographic footprints of the 8 EquaSAR-48 tropical Sentinel-1 IW GRDH master stacks (`20.48 × 20.48 km`, 10 m spacing) across Singapore, Johor (Malaysia), and Batam (Indonesia), paired with their calibrated VV monsoon ascending backscatter imagery.*
+![EquaSAR-48 v2.0 study sites and Sentinel-1 VV backscatter thumbnails](assets/equasar48_sites_overview.png)
+*The 8 non-overlapping EquaSAR-48 v2.0 tiles (20.48 × 20.48 km, EPSG:32648, 10 m) across Singapore, Johor (Malaysia) and Batam (Indonesia), with tile-centre incidence angles (ASC/DESC) and calibrated VV backscatter from the 30 Dec 2025 ascending scene.*
 
 ---
 
@@ -18,55 +20,85 @@ This repository releases the complete **EquaSAR-48** benchmark prompts, public S
 
 | File | Description |
 |---|---|
-| [`equasar48_prompts.json`](equasar48_prompts.json) | All **48 EquaSAR tasks** across 8 tropical coastal/inland Singapore–Johor–Batam sites and 3 SAR workflows (`W1` calibration/despeckling, `W2` monsoon inundation, `W3` coastal maritime CFAR): 12 standard prompts + 36 stressed prompts, with exact Sentinel-1 IW GRDH scene IDs, WGS84/UTM bounds, and scene metadata. |
-| [`system_prompts.json`](system_prompts.json) | Exact `Zero-Shot`/`Exec-ReAct` and `Physics-Prompt` system prompts plus the user prompt template shared across all 7 evaluated LLM backbones. |
-| [`operator_schema.json`](operator_schema.json) | Complete JSON Schema for `PipelineDAG`, the 6 GRD operators, 3 complex-only SLC operators (invalid on GRD), and canonical GRD operator ordering. |
-| [`downstream_manifests.json`](downstream_manifests.json) | Exact public dataset splits for downstream validation: **Sen1Floods11** (10-chip dev split rule + 25 held-out test chip IDs), **OpenSARShip 2.0 Singapore Strait** (4 Sentinel-1 GRDH scenes, 431 AIS references, 1,097 km²), and the **2.58M-cell known-empty Weibull(2,1)** CFAR simulation specification. |
-| [`verifier_and_models_spec.json`](verifier_and_models_spec.json) | Exact baseline and dev-calibrated verifier thresholds (Table I), dev/OOS synthetic sharp-step & heavy-tailed clutter simulation parameters/seeds, and exact model IDs / decoding settings for all 7 LLM backbones. |
+| [`equasar48_prompts.json`](equasar48_prompts.json) | **v2.0 prompt file.** All 48 tasks (8 sites × 3 workflows × 2 passes): `W1` calibration/despeckling, `W2` monsoon inundation, `W3` maritime CFAR. Gives the scene ID, UTM/WGS84 bounds, incidence angle, calibration constant, 1024 × 1024 diagnostic ROI, split (12 standard / 36 stressed) and `intended_stressor` label for each task. |
+| [`DATASET_README.txt`](DATASET_README.txt) | Full description of the `.npz` stacks: CRS, orientation, arrays, scene ID per array, calibration, site table and stressor list. |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed from v1.0 to v2.0 and why. |
+| [`tiles_v2.json`](tiles_v2.json) | The 8 v2.0 tile bounds (EPSG:32648) and the landmark each tile contains. |
+| [`system_prompts.json`](system_prompts.json) | `Zero-Shot`/`Exec-ReAct` and `Physics-Prompt` system prompts, plus the user prompt template shared by all evaluated LLMs. |
+| [`operator_schema.json`](operator_schema.json) | JSON Schema for `PipelineDAG`, the 6 GRD operators, the 3 complex-only SLC operators (invalid on GRD), and the canonical GRD operator order. |
+| [`downstream_manifests.json`](downstream_manifests.json) | Public splits for downstream validation: Sen1Floods11 (dev rule + 25 test chip IDs), OpenSARShip 2.0 Singapore Strait (4 scenes, 431 AIS references) and the known-empty Weibull CFAR simulation. |
+| [`verifier_and_models_spec.json`](verifier_and_models_spec.json) | Verifier thresholds, simulation parameters and seeds, and model IDs / decoding settings. |
+| [`v1.0_superseded/`](v1.0_superseded/) | The v1.0 prompt file, kept for reference only. |
 
 ---
 
-## Preprocessed Dataset Download (Google Drive)
+## Dataset Download (Google Drive)
 
-All **8 EquaSAR-48 tropical site stacks** (`2048 × 2048` at 10 m UTM spacing, ~479 MB total — derived from open Copernicus Sentinel-1 IW GRDH, Copernicus DEM GLO-30, and ESA WorldCover 10 m v200) are hosted publicly on Google Drive:
+The 8 v2.0 site stacks (`2048 × 2048` at 10 m, ~478 MB total), the prompt file and the dataset readme are on Google Drive:
 
 - **Google Drive folder:** https://drive.google.com/drive/folders/1qW7HwVs2cUrpBzCYRzMVY9S3LzBW5Rnn
 
-Each `<SITE>.npz` archive contains:
-- `dn_vv_{asc,desc}_{dry,monsoon}` & `dn_vh_{asc,desc}_{dry,monsoon}`: `(2048, 2048)` `uint16` Sentinel-1 GRDH digital numbers
-- `cal_db_{asc,desc}_{dry,monsoon}`: scalar `float32` calibration constant (linear $\sigma^0 = \mathrm{DN}^2 \cdot 10^{\mathrm{cal\_db}/10}$)
-- `dem_m`: `(2048, 2048)` `float32` Copernicus DEM GLO-30 elevation (m)
-- `worldcover`: `(2048, 2048)` `uint8` ESA WorldCover 10 m v200 land-cover class map
-- `utm_bounds`, `wgs_bbox`: `(4,)` `float64` spatial extents
+The v1.0 files are in the `v1.0_superseded/` subfolder of the same Drive folder. Do not use them for new work.
+
+**Grid.** EPSG:32648, north-up: row 0 is the northern edge and column 0 is the western edge. No two tiles overlap. GRD data are ellipsoid-projected (no RTC, no thermal-noise removal).
+
+**Scenes** (shared by all 8 sites):
+
+| Key | Scene ID |
+|---|---|
+| `asc_dry` | `S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C` |
+| `asc_monsoon` | `S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E` |
+| `desc_dry` | `S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B` |
+| `desc_monsoon` | `S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762` |
+
+**Arrays in each `<SITE>.npz`:**
+- `dn_vv_<key>`, `dn_vh_<key>`: `(2048, 2048)` `uint16` GRD digital numbers
+- `cal_sigma0_lut_<key>`: `(2048,)` `float32` per-column sigmaNought LUT `A(c)`. Recommended calibration: σ⁰ = (DN / A(c))²
+- `cal_db_<key>`: scalar `float32` = −20·log₁₀ A at the tile-centre column (v1.0-style shortcut σ⁰ = DN² · 10^(cal_db/10), within about 0.1 dB)
+- `dem_m`: `(2048, 2048)` `float32` Copernicus DEM GLO-30 (m)
+- `worldcover`: `(2048, 2048)` `uint8` ESA WorldCover 10 m v200 (class 80 = permanent water)
+- `gt_clean_rcs`: `(2048, 2048)` `float32` 4-date median VV σ⁰, used by reference metrics only
+- `utm_bounds` (W, S, E, N, metres) and `wgs_bbox` (lon/lat min/max): `(4,)` `float64`
+
+**Sites:**
+
+| Site ID | Name | Incidence ASC / DESC | Open water |
+|---|---|---:|---:|
+| `SG_TUAS_WESTERN_STRAIT` | Tuas Mega Port & Western Johor Strait | 41.57° / 41.06° | 66.3% |
+| `SG_SUNGEI_BULOH_KRANJI` | Sungei Buloh Mangroves & Kranji Estuary | 42.36° / 40.75° | 8.3% |
+| `SG_JURONG_SOUTHERN_ISLANDS` | Jurong Petrochemical Island & Sisters Fairway | 42.63° / 39.83° | 65.8% |
+| `SG_BUKIT_TIMAH_CATCHMENT` | Bukit Timah Relief & Central Catchment Reservoirs | 43.39° / 39.51° | 14.0% |
+| `SG_MARINA_ANCHORAGE` | Singapore Marina Barrage & Eastern Anchorage | 43.72° / 38.63° | 80.1% |
+| `MY_KOTA_TINGGI_JOHOR` | Lower Johor River Floodplain, Kota Tinggi District | 44.41° / 38.89° | 13.0% |
+| `SG_CHANGI_TEKONG_CHANNEL` | Changi East, Pulau Tekong & Johor River Mouth | 44.64° / 38.09° | 39.8% |
+| `ID_BATAM_PHILLIP_CHANNEL` | Batam North Coast & Eastern Singapore Strait | 44.69° / 37.30° | 68.0% |
+
+Incidence angles are read at each tile centre from the ESA geolocation grid in the product annotation. Exact bounds are in [`tiles_v2.json`](tiles_v2.json) and [`DATASET_README.txt`](DATASET_README.txt).
+
+**Split.** 12 standard tasks (6 ASC + 6 DESC, 2 per pass per workflow, every site has at least one) and 36 stressed tasks (18 ASC + 18 DESC). Each stressed prompt contains one deliberate method trap, labelled in `intended_stressor` (9 stressor types, 4 tasks each; listed in [`DATASET_README.txt`](DATASET_README.txt)).
 
 ---
 
 ## Original Public Data Sources
 
-All imagery referenced in the manifests is publicly available:
-
-1. **Sentinel-1 IW GRDH (EquaSAR-48 & Singapore Strait):** Copernicus Data Space Ecosystem (`https://dataspace.copernicus.eu/`) or Microsoft Planetary Computer STAC (`sentinel-1-grd`), matched by the exact `sentinel1_scene_id` strings in [`equasar48_prompts.json`](equasar48_prompts.json) and [`downstream_manifests.json`](downstream_manifests.json).
-2. **Copernicus DEM GLO-30 (30 m DSM):** Copernicus Data Space Ecosystem (`doi:10.5270/esa-c5d3d65`) or Planetary Computer (`cop-dem-glo-30`).
-3. **ESA WorldCover 10 m v200:** Zenodo (`doi:10.5281/zenodo.7254221`) or Planetary Computer (`esa-worldcover`).
-4. **Sen1Floods11:** `https://github.com/cloudtostreet/Sen1Floods11` (exact chip IDs listed in [`downstream_manifests.json`](downstream_manifests.json)).
-5. **OpenSARShip 2.0:** Li et al. (2017) / Huang et al. (2018), paired with the 4 Singapore Strait GRDH scene IDs in [`downstream_manifests.json`](downstream_manifests.json).
+1. **Sentinel-1 IW GRDH:** Copernicus Data Space Ecosystem (https://dataspace.copernicus.eu/) or Microsoft Planetary Computer STAC (`sentinel-1-grd`), using the scene IDs above and in [`downstream_manifests.json`](downstream_manifests.json).
+2. **Copernicus DEM GLO-30:** `doi:10.5270/esa-c5d3d65`, or Planetary Computer (`cop-dem-glo-30`).
+3. **ESA WorldCover 10 m v200:** `doi:10.5281/zenodo.7254221`, or Planetary Computer (`esa-worldcover`).
+4. **Sen1Floods11:** https://github.com/cloudtostreet/Sen1Floods11 (chip IDs in [`downstream_manifests.json`](downstream_manifests.json)).
+5. **OpenSARShip 2.0:** Li et al. (2017) / Huang et al. (2018), with the 4 Singapore Strait scene IDs in [`downstream_manifests.json`](downstream_manifests.json).
 
 ---
 
-## Summary of 7-Backbone Results on EquaSAR-48
+## Results
 
-Joint $1024^2$ patch + $2048^2$ crop passes out of 48 (of 12 standard prompts):
+All evaluations are being rerun on v2.0 with the same models, decoding settings and seeds as v1.0, under an analysis plan fixed before the reruns started. The v2.0 results table will be added here when the reruns finish. The v1.0 results are superseded and are only available at the [`v1.0` tag](https://github.com/goldentrex/EquaSAR-48/tree/v1.0).
 
-| Arm | Qwen2.5-32B | Qwen3.8-27B | Hermes 4 70B | DeepSeek-R1 | Mistral-3.2-24B | Gemini 3.5 FL | Gemini 4 Hyd. |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Zero-Shot `[comp.]` | 9 (5) `[39]` | 8 (2) `[44]` | 1 (0) `[40]` | 9 (2) `[27]` | 4 (0) `[43]` | 27 (10) `[48]` | 20 (8) `[48]` |
-| Exec-ReAct `[comp.]` | 9 (5) `[45]` | 8 (2) `[47]` | 1 (0) `[45]` | 12 (4) `[43]` | 4 (0) `[48]` | 27 (10) `[48]` | 20 (8) `[48]` |
-| Physics-Prompt | 37 (11) | 41 (11) | 31 (11) | 29 (11) | 38 (11) | 43 (12) | 45 (12) |
-| Base + Critic | 39 (11) | 38 (12) | 26 (8) | 23 (7) | 41 (12) | 40 (10) | 43 (11) |
-| Rule-Repair | 45 (11) | 43 (11) | 40 (11) | 35 (9) | 43 (11) | 44 (12) | 47 (12) |
-| Rule + clutter alt. | 45 (11) | 45 (12) | 41 (11) | 35 (9) | 45 (12) | 45 (12) | 47 (12) |
-| PhysSAR repair | 45 (11) | 45 (12) | 40 (11) | 35 (11) | 45 (12) | 45 (12) | 47 (12) |
-| **Topo-Rule + alt.** | **46 (12)** | **46 (12)** | **46 (12)** | **47 (12)** | **46 (12)** | **47 (12)** | **47 (12)** |
+---
+
+## Versions
+
+- **v2.0 (current).** Rebuilt on 8 non-overlapping tiles. Incidence angles now come from the ESA product annotation. Per-column calibration LUTs were added, and prompts were corrected to fit each site. W3 ROIs are now open water, and the standard/stressed split is balanced across orbit pass and site. Details in [`CHANGELOG.md`](CHANGELOG.md).
+- **v1.0 (superseded).** Tag [`v1.0`](https://github.com/goldentrex/EquaSAR-48/tree/v1.0). Known problems: overlapping tiles (up to 43%), incidence angles with 9.7°/12.8° spread per pass and out of range order, W3 ROIs with little open water, site-mismatched prompt phrases, and a standard split that was all ascending and covered only 4 sites.
 
 ---
 
@@ -83,4 +115,4 @@ Joint $1024^2$ patch + $2048^2$ crop passes out of 48 (of 12 standard prompts):
 
 ## License
 
-The benchmark prompts, schemas, and dataset manifests in this repository are released under the **CC-BY-4.0** license. Underlying Sentinel-1, Copernicus DEM, ESA WorldCover, Sen1Floods11, and OpenSARShip 2.0 datasets remain subject to their respective original licenses.
+The benchmark prompts, schemas, manifests and derived site stacks are released under **CC-BY-4.0**. The underlying Sentinel-1, Copernicus DEM, ESA WorldCover, Sen1Floods11 and OpenSARShip 2.0 data remain under their original licenses.

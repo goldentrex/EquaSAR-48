@@ -1,0 +1,64 @@
+{
+  "crs": "EPSG:32648",
+  "tile_size_m": 20480.0,
+  "pixel_size_m": 10.0,
+  "grid_shape": [2048, 2048],
+  "tiles": [
+    {
+      "site_id": "SG_MARINA_ANCHORAGE",
+      "site_name": "Singapore Marina Barrage & Eastern Anchorage",
+      "utm_bounds": [371500.0, 126500.0, 391980.0, 146980.0],
+      "landmark": "Marina Barrage",
+      "landmark_wgs84": [103.8707, 1.2806]
+    },
+    {
+      "site_id": "SG_BUKIT_TIMAH_CATCHMENT",
+      "site_name": "Bukit Timah Relief & Central Catchment Reservoirs",
+      "utm_bounds": [361000.0, 147000.0, 381480.0, 167480.0],
+      "landmark": "Bukit Timah Summit",
+      "landmark_wgs84": [103.7764, 1.3547]
+    },
+    {
+      "site_id": "SG_TUAS_WESTERN_STRAIT",
+      "site_name": "Tuas Mega Port & Western Johor Strait",
+      "utm_bounds": [330520.0, 132000.0, 351000.0, 152480.0],
+      "landmark": "Tuas Port",
+      "landmark_wgs84": [103.6280, 1.2750]
+    },
+    {
+      "site_id": "SG_JURONG_SOUTHERN_ISLANDS",
+      "site_name": "Jurong Petrochemical Island & Sisters Fairway",
+      "utm_bounds": [351000.0, 126500.0, 371480.0, 146980.0],
+      "landmark": "Jurong Island",
+      "landmark_wgs84": [103.6990, 1.2660]
+    },
+    {
+      "site_id": "SG_SUNGEI_BULOH_KRANJI",
+      "site_name": "Sungei Buloh Mangroves & Kranji Estuary",
+      "utm_bounds": [340520.0, 152500.0, 361000.0, 172980.0],
+      "landmark": "Sungei Buloh",
+      "landmark_wgs84": [103.7301, 1.4467]
+    },
+    {
+      "site_id": "SG_CHANGI_TEKONG_CHANNEL",
+      "site_name": "Changi East, Pulau Tekong & Johor River Mouth",
+      "utm_bounds": [385000.0, 147000.0, 405480.0, 167480.0],
+      "landmark": "Pulau Tekong",
+      "landmark_wgs84": [104.0550, 1.4100]
+    },
+    {
+      "site_id": "MY_KOTA_TINGGI_JOHOR",
+      "site_name": "Lower Johor River Floodplain, Kota Tinggi District",
+      "utm_bounds": [376000.0, 168000.0, 396480.0, 188480.0],
+      "landmark": "Lower Johor River Floodplain",
+      "landmark_wgs84": [103.9700, 1.6100]
+    },
+    {
+      "site_id": "ID_BATAM_PHILLIP_CHANNEL",
+      "site_name": "Batam North Coast & Eastern Singapore Strait",
+      "utm_bounds": [392000.0, 118500.0, 412480.0, 138980.0],
+      "landmark": "Batam Centre",
+      "landmark_wgs84": [104.0530, 1.1300]
+    }
+  ]
+}

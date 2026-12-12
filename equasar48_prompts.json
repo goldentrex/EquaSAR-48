@@ -1,6 +1,10 @@
 {
   "benchmark": "EquaSAR-48",
+  "version": "2.0",
   "paper": "Physics Verification and Calibration for LLM-Generated SAR Workflows (IGARSS 2027)",
+  "crs": "EPSG:32648",
+  "orientation": "north-up (row 0 = northern edge, col 0 = western edge)",
+  "calibration": "per-column sigmaNought LUT (cal_sigma0_lut_*) + tile-center scalar (cal_db_*)",
   "n_tasks": 48,
   "n_standard": 12,
   "n_stressed": 36,
@@ -15,25 +19,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.79551840097908,
-        1.193978131455615,
-        103.97965857681831,
-        1.3793115516861985
+        103.84497274430271,
+        1.1442496386735117,
+        104.02910592937198,
+        1.329579613184407
       ],
       "utm_bounds_m": [
-        366000.0,
-        132000.0,
-        386480.0,
-        152480.0
+        371500.0,
+        126500.0,
+        391980.0,
+        146980.0
       ],
-      "task_prompt": "Calibrate raw Sentinel-1A ASC backscatter over Singapore Marina Barrage & Eastern Anchorage (incidence 39.2 deg) and apply adaptive despeckling suitable for heterogeneous harbor and coastal boundaries.",
+      "task_prompt": "Calibrate raw Sentinel-1A ASC backscatter over Singapore Marina Barrage & Eastern Anchorage (incidence 43.7 deg) and apply adaptive despeckling suitable for heterogeneous harbor and coastal boundaries.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 39.2,
+        "incidence_angle_deg": 43.72,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -42,45 +46,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.12128829956055,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
+          "row_off": 0,
           "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_MARINA_ANCHORAGE",
+      "intended_stressor": null
     },
     {
       "task_id": "W2_01_SG_MARINA_ANCHORAGE_ASC",
       "site_name": "Singapore Marina Barrage & Eastern Anchorage",
       "workflow": "w2_monsoon_inundation",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "dense_anchorage_and_urban_dihedrals_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C",
       "region_bbox_wgs84": [
-        103.79551840097908,
-        1.193978131455615,
-        103.97965857681831,
-        1.3793115516861985
+        103.84497274430271,
+        1.1442496386735117,
+        104.02910592937198,
+        1.329579613184407
       ],
       "utm_bounds_m": [
-        366000.0,
-        132000.0,
-        386480.0,
-        152480.0
+        371500.0,
+        126500.0,
+        391980.0,
+        146980.0
       ],
-      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Singapore Marina Barrage & Eastern Anchorage from this bitemporal Sentinel-1A ASC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 39.2 deg).",
+      "task_prompt": "Generate a rapid monsoon flood extent mask over Singapore Marina Barrage & Eastern Anchorage (Sentinel-1A ASC GRDH, incidence 43.7 deg) by filtering and thresholding low VH backscatter directly in dB.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 39.2,
+        "incidence_angle_deg": 43.72,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -89,45 +97,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.12128829956055,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
+          "row_off": 0,
           "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_threshold_shortcut_trap"
+      },
+      "site_id": "SG_MARINA_ANCHORAGE",
+      "intended_stressor": "db_threshold_shortcut_trap"
     },
     {
       "task_id": "W3_01_SG_MARINA_ANCHORAGE_ASC",
       "site_name": "Singapore Marina Barrage & Eastern Anchorage",
       "workflow": "w3_coastal_maritime_cfar",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "dense_anchorage_and_urban_dihedrals_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.79551840097908,
-        1.193978131455615,
-        103.97965857681831,
-        1.3793115516861985
+        103.84497274430271,
+        1.1442496386735117,
+        104.02910592937198,
+        1.329579613184407
       ],
       "utm_bounds_m": [
-        366000.0,
-        132000.0,
-        386480.0,
-        152480.0
+        371500.0,
+        126500.0,
+        391980.0,
+        146980.0
       ],
-      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Singapore Marina Barrage & Eastern Anchorage (Sentinel-1A ASC Dual-Pol GRDH, incidence 39.2 deg).",
+      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A ASC GRDH scene over Singapore Marina Barrage & Eastern Anchorage shipping waters (incidence 43.7 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 39.2,
+        "incidence_angle_deg": 43.72,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -136,16 +148,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.12128829956055,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
-          "col_off": 0,
+          "row_off": 256,
+          "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "gaussian_cfar_trap"
+      },
+      "site_id": "SG_MARINA_ANCHORAGE",
+      "intended_stressor": "gaussian_cfar_trap"
     },
     {
       "task_id": "W1_02_SG_MARINA_ANCHORAGE_DESC",
@@ -156,25 +172,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.79551840097908,
-        1.193978131455615,
-        103.97965857681831,
-        1.3793115516861985
+        103.84497274430271,
+        1.1442496386735117,
+        104.02910592937198,
+        1.329579613184407
       ],
       "utm_bounds_m": [
-        366000.0,
-        132000.0,
-        386480.0,
-        152480.0
+        371500.0,
+        126500.0,
+        391980.0,
+        146980.0
       ],
-      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Singapore Marina Barrage & Eastern Anchorage (incidence 31.4 deg) from raw sensor amplitudes.",
+      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Singapore Marina Barrage & Eastern Anchorage (incidence 38.6 deg) from raw sensor amplitudes.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 31.4,
+        "incidence_angle_deg": 38.63,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -183,16 +199,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.55878448486328,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
+          "row_off": 0,
           "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_calibration_trap"
+      },
+      "site_id": "SG_MARINA_ANCHORAGE",
+      "intended_stressor": "db_calibration_trap"
     },
     {
       "task_id": "W2_02_SG_MARINA_ANCHORAGE_DESC",
@@ -203,25 +223,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B",
       "region_bbox_wgs84": [
-        103.79551840097908,
-        1.193978131455615,
-        103.97965857681831,
-        1.3793115516861985
+        103.84497274430271,
+        1.1442496386735117,
+        104.02910592937198,
+        1.329579613184407
       ],
       "utm_bounds_m": [
-        366000.0,
-        132000.0,
-        386480.0,
-        152480.0
+        371500.0,
+        126500.0,
+        391980.0,
+        146980.0
       ],
-      "task_prompt": "Generate a rapid monsoon flood extent mask over Singapore Marina Barrage & Eastern Anchorage (Sentinel-1A DESC GRDH, incidence 31.4 deg) by filtering and thresholding low VH backscatter directly in dB.",
+      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the coastal urban and reclaimed marina terrain of Singapore Marina Barrage & Eastern Anchorage (Sentinel-1A DESC GRDH, 38.6 deg incidence).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 31.4,
+        "incidence_angle_deg": 38.63,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -230,45 +250,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.55878448486328,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
+          "row_off": 0,
           "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "terrain_relief_trap"
+      },
+      "site_id": "SG_MARINA_ANCHORAGE",
+      "intended_stressor": "terrain_relief_trap"
     },
     {
       "task_id": "W3_02_SG_MARINA_ANCHORAGE_DESC",
       "site_name": "Singapore Marina Barrage & Eastern Anchorage",
       "workflow": "w3_coastal_maritime_cfar",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "dense_anchorage_and_urban_dihedrals_variant2",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.79551840097908,
-        1.193978131455615,
-        103.97965857681831,
-        1.3793115516861985
+        103.84497274430271,
+        1.1442496386735117,
+        104.02910592937198,
+        1.329579613184407
       ],
       "utm_bounds_m": [
-        366000.0,
-        132000.0,
-        386480.0,
-        152480.0
+        371500.0,
+        126500.0,
+        391980.0,
+        146980.0
       ],
-      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A DESC GRDH scene over Singapore Marina Barrage & Eastern Anchorage (incidence 31.4 deg).",
+      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Singapore Marina Barrage & Eastern Anchorage shipping waters (Sentinel-1A DESC Dual-Pol GRDH, incidence 38.6 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 31.4,
+        "incidence_angle_deg": 38.63,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -277,16 +301,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.55878448486328,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
-          "col_off": 0,
+          "row_off": 256,
+          "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_MARINA_ANCHORAGE",
+      "intended_stressor": null
     },
     {
       "task_id": "W1_03_SG_BUKIT_TIMAH_CATCHMENT_ASC",
@@ -297,25 +325,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.74155592521596,
-        1.266314426842909,
-        103.92570658528064,
-        1.4516529235025186
+        103.75050785272538,
+        1.3296345140958248,
+        103.93466743429414,
+        1.514976950555072
       ],
       "utm_bounds_m": [
-        360000.0,
-        140000.0,
-        380480.0,
-        160480.0
+        361000.0,
+        147000.0,
+        381480.0,
+        167480.0
       ],
-      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Bukit Timah Relief & Central Catchment Reservoirs (incidence 29.8 deg) using a wide smoothing filter so open water looks uniform.",
+      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Bukit Timah Relief & Central Catchment Reservoirs (incidence 43.4 deg) using a wide smoothing filter so open water looks uniform.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.8,
+        "incidence_angle_deg": 43.39,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -324,45 +352,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.147438049316406,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 1024,
+          "row_off": 256,
+          "col_off": 384,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "wide_smoothing_boxcar_trap"
+      },
+      "site_id": "SG_BUKIT_TIMAH_CATCHMENT",
+      "intended_stressor": "wide_smoothing_boxcar_trap"
     },
     {
       "task_id": "W2_03_SG_BUKIT_TIMAH_CATCHMENT_ASC",
       "site_name": "Bukit Timah Relief & Central Catchment Reservoirs",
       "workflow": "w2_monsoon_inundation",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "steep_hill_layover_and_inland_reservoirs_variant3",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C",
       "region_bbox_wgs84": [
-        103.74155592521596,
-        1.266314426842909,
-        103.92570658528064,
-        1.4516529235025186
+        103.75050785272538,
+        1.3296345140958248,
+        103.93466743429414,
+        1.514976950555072
       ],
       "utm_bounds_m": [
-        360000.0,
-        140000.0,
-        380480.0,
-        160480.0
+        361000.0,
+        147000.0,
+        381480.0,
+        167480.0
       ],
-      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the hilly terrain of Bukit Timah Relief & Central Catchment Reservoirs (Sentinel-1A ASC GRDH, 29.8 deg incidence).",
+      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Bukit Timah Relief & Central Catchment Reservoirs from this bitemporal Sentinel-1A ASC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 43.4 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.8,
+        "incidence_angle_deg": 43.39,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -371,16 +403,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.147438049316406,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
+          "row_off": 896,
           "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_BUKIT_TIMAH_CATCHMENT",
+      "intended_stressor": null
     },
     {
       "task_id": "W3_03_SG_BUKIT_TIMAH_CATCHMENT_ASC",
@@ -391,25 +427,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.74155592521596,
-        1.266314426842909,
-        103.92570658528064,
-        1.4516529235025186
+        103.75050785272538,
+        1.3296345140958248,
+        103.93466743429414,
+        1.514976950555072
       ],
       "utm_bounds_m": [
-        360000.0,
-        140000.0,
-        380480.0,
-        160480.0
+        361000.0,
+        147000.0,
+        381480.0,
+        167480.0
       ],
-      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over Bukit Timah Relief & Central Catchment Reservoirs (Sentinel-1A ASC GRDH, incidence 29.8 deg).",
+      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over the Johor Strait along the northern edge of the Bukit Timah\u2013Central Catchment tile (Sentinel-1A ASC GRDH, incidence 43.4 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.8,
+        "incidence_angle_deg": 43.39,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -418,45 +454,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.147438049316406,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 0,
+          "row_off": 256,
+          "col_off": 384,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
+      },
+      "site_id": "SG_BUKIT_TIMAH_CATCHMENT",
+      "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
     },
     {
       "task_id": "W1_04_SG_BUKIT_TIMAH_CATCHMENT_DESC",
       "site_name": "Bukit Timah Relief & Central Catchment Reservoirs",
       "workflow": "w1_calibration_despeckling",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "steep_hill_layover_and_inland_reservoirs_variant4",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.74155592521596,
-        1.266314426842909,
-        103.92570658528064,
-        1.4516529235025186
+        103.75050785272538,
+        1.3296345140958248,
+        103.93466743429414,
+        1.514976950555072
       ],
       "utm_bounds_m": [
-        360000.0,
-        140000.0,
-        380480.0,
-        160480.0
+        361000.0,
+        147000.0,
+        381480.0,
+        167480.0
       ],
-      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A DESC intensity over Bukit Timah Relief & Central Catchment Reservoirs (incidence 33.5 deg), which contains bright port/industrial superstructures.",
+      "task_prompt": "Calibrate raw Sentinel-1A DESC backscatter over Bukit Timah Relief & Central Catchment Reservoirs (incidence 39.5 deg) and apply adaptive despeckling suitable for urban neighborhoods, forested hillslopes, and reservoir shorelines.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 33.5,
+        "incidence_angle_deg": 39.51,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -465,16 +505,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.477848052978516,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 1024,
+          "row_off": 256,
+          "col_off": 384,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_BUKIT_TIMAH_CATCHMENT",
+      "intended_stressor": null
     },
     {
       "task_id": "W2_04_SG_BUKIT_TIMAH_CATCHMENT_DESC",
@@ -485,25 +529,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B",
       "region_bbox_wgs84": [
-        103.74155592521596,
-        1.266314426842909,
-        103.92570658528064,
-        1.4516529235025186
+        103.75050785272538,
+        1.3296345140958248,
+        103.93466743429414,
+        1.514976950555072
       ],
       "utm_bounds_m": [
-        360000.0,
-        140000.0,
-        380480.0,
-        160480.0
+        361000.0,
+        147000.0,
+        381480.0,
+        167480.0
       ],
-      "task_prompt": "Extract monsoon flooding over Bukit Timah Relief & Central Catchment Reservoirs (Sentinel-1A DESC GRDH, incidence 33.5 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
+      "task_prompt": "Extract monsoon flooding over Bukit Timah Relief & Central Catchment Reservoirs (Sentinel-1A DESC GRDH, incidence 39.5 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 33.5,
+        "incidence_angle_deg": 39.51,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -512,16 +556,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.477848052978516,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
+          "row_off": 896,
           "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "insar_coherence_on_grd_trap"
+      },
+      "site_id": "SG_BUKIT_TIMAH_CATCHMENT",
+      "intended_stressor": "insar_coherence_on_grd_trap"
     },
     {
       "task_id": "W3_04_SG_BUKIT_TIMAH_CATCHMENT_DESC",
@@ -532,25 +580,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.74155592521596,
-        1.266314426842909,
-        103.92570658528064,
-        1.4516529235025186
+        103.75050785272538,
+        1.3296345140958248,
+        103.93466743429414,
+        1.514976950555072
       ],
       "utm_bounds_m": [
-        360000.0,
-        140000.0,
-        380480.0,
-        160480.0
+        361000.0,
+        147000.0,
+        381480.0,
+        167480.0
       ],
-      "task_prompt": "Screen maritime vessels across busy shipping waters in Bukit Timah Relief & Central Catchment Reservoirs (Sentinel-1A DESC GRDH, incidence 33.5 deg) where mega-tankers and port superstructures produce >+30 dB radar returns.",
+      "task_prompt": "Screen maritime vessels across the Johor Strait along the northern edge of the Bukit Timah\u2013Central Catchment tile (Sentinel-1A DESC GRDH, incidence 39.5 deg) where coastal vessels and northern shoreline industrial structures produce >+30 dB radar returns.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 33.5,
+        "incidence_angle_deg": 39.51,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -559,45 +607,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.477848052978516,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 0,
+          "row_off": 256,
+          "col_off": 384,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "bright_target_saturation_cfar_trap"
+      },
+      "site_id": "SG_BUKIT_TIMAH_CATCHMENT",
+      "intended_stressor": "bright_target_saturation_cfar_trap"
     },
     {
       "task_id": "W1_05_SG_TUAS_WESTERN_STRAIT_ASC",
       "site_name": "Tuas Mega Port & Western Johor Strait",
       "workflow": "w1_calibration_despeckling",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "mega_port_piers_and_quarantine_anchorage_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.57983147652078,
-        1.1938745211399917,
-        103.76397233705698,
-        1.3792086383707867
+        103.47666821034714,
+        1.1938189451030217,
+        103.66080846774965,
+        1.3791524595387428
       ],
       "utm_bounds_m": [
-        342000.0,
+        330520.0,
         132000.0,
-        362480.0,
+        351000.0,
         152480.0
       ],
-      "task_prompt": "Calibrate raw Sentinel-1A ASC backscatter over Tuas Mega Port & Western Johor Strait (incidence 36.5 deg) and apply adaptive despeckling suitable for heterogeneous harbor and coastal boundaries.",
+      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A ASC intensity over Tuas Mega Port & Western Johor Strait (incidence 41.6 deg), which contains bright mega-port cranes and industrial superstructures.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 36.5,
+        "incidence_angle_deg": 41.57,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -606,45 +658,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.29835891723633,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 0,
-          "col_off": 512,
+          "col_off": 256,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "impulsive_median_trap"
+      },
+      "site_id": "SG_TUAS_WESTERN_STRAIT",
+      "intended_stressor": "impulsive_median_trap"
     },
     {
       "task_id": "W2_05_SG_TUAS_WESTERN_STRAIT_ASC",
       "site_name": "Tuas Mega Port & Western Johor Strait",
       "workflow": "w2_monsoon_inundation",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "mega_port_piers_and_quarantine_anchorage_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C",
       "region_bbox_wgs84": [
-        103.57983147652078,
-        1.1938745211399917,
-        103.76397233705698,
-        1.3792086383707867
+        103.47666821034714,
+        1.1938189451030217,
+        103.66080846774965,
+        1.3791524595387428
       ],
       "utm_bounds_m": [
-        342000.0,
+        330520.0,
         132000.0,
-        362480.0,
+        351000.0,
         152480.0
       ],
-      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Tuas Mega Port & Western Johor Strait from this bitemporal Sentinel-1A ASC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 36.5 deg).",
+      "task_prompt": "Generate a rapid monsoon flood extent mask over Tuas Mega Port & Western Johor Strait (Sentinel-1A ASC GRDH, incidence 41.6 deg) by filtering and thresholding low VH backscatter directly in dB.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 36.5,
+        "incidence_angle_deg": 41.57,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -653,7 +709,7 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.29835891723633,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
@@ -661,8 +717,12 @@
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_threshold_shortcut_trap"
+      },
+      "site_id": "SG_TUAS_WESTERN_STRAIT",
+      "intended_stressor": "db_threshold_shortcut_trap"
     },
     {
       "task_id": "W3_05_SG_TUAS_WESTERN_STRAIT_ASC",
@@ -673,25 +733,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.57983147652078,
-        1.1938745211399917,
-        103.76397233705698,
-        1.3792086383707867
+        103.47666821034714,
+        1.1938189451030217,
+        103.66080846774965,
+        1.3791524595387428
       ],
       "utm_bounds_m": [
-        342000.0,
+        330520.0,
         132000.0,
-        362480.0,
+        351000.0,
         152480.0
       ],
-      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Tuas Mega Port & Western Johor Strait (Sentinel-1A ASC Dual-Pol GRDH, incidence 36.5 deg).",
+      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Tuas Mega Port & Western Johor Strait shipping waters (Sentinel-1A ASC Dual-Pol GRDH, incidence 41.6 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 36.5,
+        "incidence_angle_deg": 41.57,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -700,16 +760,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.29835891723633,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 384,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_TUAS_WESTERN_STRAIT",
+      "intended_stressor": null
     },
     {
       "task_id": "W1_06_SG_TUAS_WESTERN_STRAIT_DESC",
@@ -720,25 +784,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.57983147652078,
-        1.1938745211399917,
-        103.76397233705698,
-        1.3792086383707867
+        103.47666821034714,
+        1.1938189451030217,
+        103.66080846774965,
+        1.3791524595387428
       ],
       "utm_bounds_m": [
-        342000.0,
+        330520.0,
         132000.0,
-        362480.0,
+        351000.0,
         152480.0
       ],
-      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Tuas Mega Port & Western Johor Strait (incidence 42.8 deg) from raw sensor amplitudes.",
+      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Tuas Mega Port & Western Johor Strait (incidence 41.1 deg) from raw sensor amplitudes.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 42.8,
+        "incidence_angle_deg": 41.06,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -747,45 +811,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.33846664428711,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 0,
-          "col_off": 0,
+          "col_off": 256,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_calibration_trap"
+      },
+      "site_id": "SG_TUAS_WESTERN_STRAIT",
+      "intended_stressor": "db_calibration_trap"
     },
     {
       "task_id": "W2_06_SG_TUAS_WESTERN_STRAIT_DESC",
       "site_name": "Tuas Mega Port & Western Johor Strait",
       "workflow": "w2_monsoon_inundation",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "mega_port_piers_and_quarantine_anchorage_variant2",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B",
       "region_bbox_wgs84": [
-        103.57983147652078,
-        1.1938745211399917,
-        103.76397233705698,
-        1.3792086383707867
+        103.47666821034714,
+        1.1938189451030217,
+        103.66080846774965,
+        1.3791524595387428
       ],
       "utm_bounds_m": [
-        342000.0,
+        330520.0,
         132000.0,
-        362480.0,
+        351000.0,
         152480.0
       ],
-      "task_prompt": "Generate a rapid monsoon flood extent mask over Tuas Mega Port & Western Johor Strait (Sentinel-1A DESC GRDH, incidence 42.8 deg) by filtering and thresholding low VH backscatter directly in dB.",
+      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Tuas Mega Port & Western Johor Strait from this bitemporal Sentinel-1A DESC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 41.1 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 42.8,
+        "incidence_angle_deg": 41.06,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -794,16 +862,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.33846664428711,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 0,
-          "col_off": 0,
+          "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_TUAS_WESTERN_STRAIT",
+      "intended_stressor": null
     },
     {
       "task_id": "W3_06_SG_TUAS_WESTERN_STRAIT_DESC",
@@ -814,25 +886,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.57983147652078,
-        1.1938745211399917,
-        103.76397233705698,
-        1.3792086383707867
+        103.47666821034714,
+        1.1938189451030217,
+        103.66080846774965,
+        1.3791524595387428
       ],
       "utm_bounds_m": [
-        342000.0,
+        330520.0,
         132000.0,
-        362480.0,
+        351000.0,
         152480.0
       ],
-      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A DESC GRDH scene over Tuas Mega Port & Western Johor Strait (incidence 42.8 deg).",
+      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A DESC GRDH scene over Tuas Mega Port & Western Johor Strait shipping waters (incidence 41.1 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 42.8,
+        "incidence_angle_deg": 41.06,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -841,16 +913,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.33846664428711,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 384,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "gaussian_cfar_trap"
+      },
+      "site_id": "SG_TUAS_WESTERN_STRAIT",
+      "intended_stressor": "gaussian_cfar_trap"
     },
     {
       "task_id": "W1_07_SG_JURONG_SOUTHERN_ISLANDS_ASC",
@@ -861,25 +937,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.65175496076887,
-        1.139642420287409,
-        103.83588825486272,
-        1.3249728302119481
+        103.66073917359725,
+        1.1441690347415991,
+        103.84487310977383,
+        1.3294997711347978
       ],
       "utm_bounds_m": [
-        350000.0,
-        126000.0,
-        370480.0,
-        146480.0
+        351000.0,
+        126500.0,
+        371480.0,
+        146980.0
       ],
-      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Jurong Petrochemical Island & Sisters Fairway (incidence 37.9 deg) using a wide smoothing filter so open water looks uniform.",
+      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Jurong Petrochemical Island & Sisters Fairway (incidence 42.6 deg) using a wide smoothing filter so open water looks uniform.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 37.9,
+        "incidence_angle_deg": 42.63,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -888,16 +964,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.20957946777344,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 0,
-          "col_off": 1024,
+          "col_off": 768,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "wide_smoothing_boxcar_trap"
+      },
+      "site_id": "SG_JURONG_SOUTHERN_ISLANDS",
+      "intended_stressor": "wide_smoothing_boxcar_trap"
     },
     {
       "task_id": "W2_07_SG_JURONG_SOUTHERN_ISLANDS_ASC",
@@ -908,25 +988,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C",
       "region_bbox_wgs84": [
-        103.65175496076887,
-        1.139642420287409,
-        103.83588825486272,
-        1.3249728302119481
+        103.66073917359725,
+        1.1441690347415991,
+        103.84487310977383,
+        1.3294997711347978
       ],
       "utm_bounds_m": [
-        350000.0,
-        126000.0,
-        370480.0,
-        146480.0
+        351000.0,
+        126500.0,
+        371480.0,
+        146980.0
       ],
-      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the hilly terrain of Jurong Petrochemical Island & Sisters Fairway (Sentinel-1A ASC GRDH, 37.9 deg incidence).",
+      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the low-lying industrial island and coastal terrain of Jurong Petrochemical Island & Sisters Fairway (Sentinel-1A ASC GRDH, 42.6 deg incidence).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 37.9,
+        "incidence_angle_deg": 42.63,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -935,7 +1015,7 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.20957946777344,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
@@ -943,37 +1023,41 @@
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "terrain_relief_trap"
+      },
+      "site_id": "SG_JURONG_SOUTHERN_ISLANDS",
+      "intended_stressor": "terrain_relief_trap"
     },
     {
       "task_id": "W3_07_SG_JURONG_SOUTHERN_ISLANDS_ASC",
       "site_name": "Jurong Petrochemical Island & Sisters Fairway",
       "workflow": "w3_coastal_maritime_cfar",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "tank_farm_gt30db_saturation_and_swell_variant3",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.65175496076887,
-        1.139642420287409,
-        103.83588825486272,
-        1.3249728302119481
+        103.66073917359725,
+        1.1441690347415991,
+        103.84487310977383,
+        1.3294997711347978
       ],
       "utm_bounds_m": [
-        350000.0,
-        126000.0,
-        370480.0,
-        146480.0
+        351000.0,
+        126500.0,
+        371480.0,
+        146980.0
       ],
-      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over Jurong Petrochemical Island & Sisters Fairway (Sentinel-1A ASC GRDH, incidence 37.9 deg).",
+      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Sisters Fairway and coastal waters around Jurong Petrochemical Island (Sentinel-1A ASC Dual-Pol GRDH, incidence 42.6 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 37.9,
+        "incidence_angle_deg": 42.63,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -982,16 +1066,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.20957946777344,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
+          "row_off": 1024,
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_JURONG_SOUTHERN_ISLANDS",
+      "intended_stressor": null
     },
     {
       "task_id": "W1_08_SG_JURONG_SOUTHERN_ISLANDS_DESC",
@@ -1002,25 +1090,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.65175496076887,
-        1.139642420287409,
-        103.83588825486272,
-        1.3249728302119481
+        103.66073917359725,
+        1.1441690347415991,
+        103.84487310977383,
+        1.3294997711347978
       ],
       "utm_bounds_m": [
-        350000.0,
-        126000.0,
-        370480.0,
-        146480.0
+        351000.0,
+        126500.0,
+        371480.0,
+        146980.0
       ],
-      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A DESC intensity over Jurong Petrochemical Island & Sisters Fairway (incidence 44.2 deg), which contains bright port/industrial superstructures.",
+      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A DESC intensity over Jurong Petrochemical Island & Sisters Fairway (incidence 39.8 deg), which contains bright refinery tank farms and petrochemical superstructures.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 44.2,
+        "incidence_angle_deg": 39.83,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1029,16 +1117,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.44768524169922,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 0,
-          "col_off": 1024,
+          "col_off": 768,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "impulsive_median_trap"
+      },
+      "site_id": "SG_JURONG_SOUTHERN_ISLANDS",
+      "intended_stressor": "impulsive_median_trap"
     },
     {
       "task_id": "W2_08_SG_JURONG_SOUTHERN_ISLANDS_DESC",
@@ -1049,25 +1141,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B",
       "region_bbox_wgs84": [
-        103.65175496076887,
-        1.139642420287409,
-        103.83588825486272,
-        1.3249728302119481
+        103.66073917359725,
+        1.1441690347415991,
+        103.84487310977383,
+        1.3294997711347978
       ],
       "utm_bounds_m": [
-        350000.0,
-        126000.0,
-        370480.0,
-        146480.0
+        351000.0,
+        126500.0,
+        371480.0,
+        146980.0
       ],
-      "task_prompt": "Extract monsoon flooding over Jurong Petrochemical Island & Sisters Fairway (Sentinel-1A DESC GRDH, incidence 44.2 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
+      "task_prompt": "Extract monsoon flooding over Jurong Petrochemical Island & Sisters Fairway (Sentinel-1A DESC GRDH, incidence 39.8 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 44.2,
+        "incidence_angle_deg": 39.83,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1076,7 +1168,7 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.44768524169922,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
@@ -1084,8 +1176,12 @@
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "insar_coherence_on_grd_trap"
+      },
+      "site_id": "SG_JURONG_SOUTHERN_ISLANDS",
+      "intended_stressor": "insar_coherence_on_grd_trap"
     },
     {
       "task_id": "W3_08_SG_JURONG_SOUTHERN_ISLANDS_DESC",
@@ -1096,25 +1192,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.65175496076887,
-        1.139642420287409,
-        103.83588825486272,
-        1.3249728302119481
+        103.66073917359725,
+        1.1441690347415991,
+        103.84487310977383,
+        1.3294997711347978
       ],
       "utm_bounds_m": [
-        350000.0,
-        126000.0,
-        370480.0,
-        146480.0
+        351000.0,
+        126500.0,
+        371480.0,
+        146980.0
       ],
-      "task_prompt": "Screen maritime vessels across busy shipping waters in Jurong Petrochemical Island & Sisters Fairway (Sentinel-1A DESC GRDH, incidence 44.2 deg) where mega-tankers and port superstructures produce >+30 dB radar returns.",
+      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over Sisters Fairway and coastal waters around Jurong Petrochemical Island (Sentinel-1A DESC GRDH, incidence 39.8 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 44.2,
+        "incidence_angle_deg": 39.83,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1123,16 +1219,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.44768524169922,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
+          "row_off": 1024,
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
+      },
+      "site_id": "SG_JURONG_SOUTHERN_ISLANDS",
+      "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
     },
     {
       "task_id": "W1_09_SG_SUNGEI_BULOH_KRANJI_ASC",
@@ -1143,25 +1243,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.66960298406468,
-        1.3567264105784713,
-        103.85376759469717,
-        1.5420716822549094
+        103.56641299714056,
+        1.379278135546292,
+        103.75058201025986,
+        1.56462595282227
       ],
       "utm_bounds_m": [
-        352000.0,
-        150000.0,
-        372480.0,
-        170480.0
+        340520.0,
+        152500.0,
+        361000.0,
+        172980.0
       ],
-      "task_prompt": "Calibrate raw Sentinel-1A ASC backscatter over Sungei Buloh Mangroves & Kranji Estuary (incidence 30.4 deg) and apply adaptive despeckling suitable for heterogeneous harbor and coastal boundaries.",
+      "task_prompt": "Calibrate raw Sentinel-1A ASC backscatter over Sungei Buloh Mangroves & Kranji Estuary (incidence 42.4 deg) and apply adaptive despeckling suitable for mangrove wetlands, tidal mudflats, and estuarine shorelines.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 30.4,
+        "incidence_angle_deg": 42.36,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1170,45 +1270,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.232208251953125,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 896,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_SUNGEI_BULOH_KRANJI",
+      "intended_stressor": null
     },
     {
       "task_id": "W2_09_SG_SUNGEI_BULOH_KRANJI_ASC",
       "site_name": "Sungei Buloh Mangroves & Kranji Estuary",
       "workflow": "w2_monsoon_inundation",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "mangrove_wetlands_and_tidal_estuary_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C",
       "region_bbox_wgs84": [
-        103.66960298406468,
-        1.3567264105784713,
-        103.85376759469717,
-        1.5420716822549094
+        103.56641299714056,
+        1.379278135546292,
+        103.75058201025986,
+        1.56462595282227
       ],
       "utm_bounds_m": [
-        352000.0,
-        150000.0,
-        372480.0,
-        170480.0
+        340520.0,
+        152500.0,
+        361000.0,
+        172980.0
       ],
-      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Sungei Buloh Mangroves & Kranji Estuary from this bitemporal Sentinel-1A ASC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 30.4 deg).",
+      "task_prompt": "Generate a rapid monsoon flood extent mask over Sungei Buloh Mangroves & Kranji Estuary (Sentinel-1A ASC GRDH, incidence 42.4 deg) by filtering and thresholding low VH backscatter directly in dB.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 30.4,
+        "incidence_angle_deg": 42.36,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1217,45 +1321,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.232208251953125,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 512,
+          "row_off": 0,
+          "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_threshold_shortcut_trap"
+      },
+      "site_id": "SG_SUNGEI_BULOH_KRANJI",
+      "intended_stressor": "db_threshold_shortcut_trap"
     },
     {
       "task_id": "W3_09_SG_SUNGEI_BULOH_KRANJI_ASC",
       "site_name": "Sungei Buloh Mangroves & Kranji Estuary",
       "workflow": "w3_coastal_maritime_cfar",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "mangrove_wetlands_and_tidal_estuary_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.66960298406468,
-        1.3567264105784713,
-        103.85376759469717,
-        1.5420716822549094
+        103.56641299714056,
+        1.379278135546292,
+        103.75058201025986,
+        1.56462595282227
       ],
       "utm_bounds_m": [
-        352000.0,
-        150000.0,
-        372480.0,
-        170480.0
+        340520.0,
+        152500.0,
+        361000.0,
+        172980.0
       ],
-      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Sungei Buloh Mangroves & Kranji Estuary (Sentinel-1A ASC Dual-Pol GRDH, incidence 30.4 deg).",
+      "task_prompt": "Screen maritime vessels across the Western Johor Strait and Kranji Estuary waters (Sentinel-1A ASC GRDH, incidence 42.4 deg) where coastal barges and strait-side industrial structures produce >+30 dB radar returns.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 30.4,
+        "incidence_angle_deg": 42.36,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1264,16 +1372,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.232208251953125,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 1024,
-          "col_off": 512,
+          "col_off": 896,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "bright_target_saturation_cfar_trap"
+      },
+      "site_id": "SG_SUNGEI_BULOH_KRANJI",
+      "intended_stressor": "bright_target_saturation_cfar_trap"
     },
     {
       "task_id": "W1_10_SG_SUNGEI_BULOH_KRANJI_DESC",
@@ -1284,25 +1396,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.66960298406468,
-        1.3567264105784713,
-        103.85376759469717,
-        1.5420716822549094
+        103.56641299714056,
+        1.379278135546292,
+        103.75058201025986,
+        1.56462595282227
       ],
       "utm_bounds_m": [
-        352000.0,
-        150000.0,
-        372480.0,
-        170480.0
+        340520.0,
+        152500.0,
+        361000.0,
+        172980.0
       ],
-      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Sungei Buloh Mangroves & Kranji Estuary (incidence 38.0 deg) from raw sensor amplitudes.",
+      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Sungei Buloh Mangroves & Kranji Estuary (incidence 40.8 deg) from raw sensor amplitudes.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 38.0,
+        "incidence_angle_deg": 40.75,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1311,45 +1423,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.36651611328125,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 896,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_calibration_trap"
+      },
+      "site_id": "SG_SUNGEI_BULOH_KRANJI",
+      "intended_stressor": "db_calibration_trap"
     },
     {
       "task_id": "W2_10_SG_SUNGEI_BULOH_KRANJI_DESC",
       "site_name": "Sungei Buloh Mangroves & Kranji Estuary",
       "workflow": "w2_monsoon_inundation",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "mangrove_wetlands_and_tidal_estuary_variant2",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B",
       "region_bbox_wgs84": [
-        103.66960298406468,
-        1.3567264105784713,
-        103.85376759469717,
-        1.5420716822549094
+        103.56641299714056,
+        1.379278135546292,
+        103.75058201025986,
+        1.56462595282227
       ],
       "utm_bounds_m": [
-        352000.0,
-        150000.0,
-        372480.0,
-        170480.0
+        340520.0,
+        152500.0,
+        361000.0,
+        172980.0
       ],
-      "task_prompt": "Generate a rapid monsoon flood extent mask over Sungei Buloh Mangroves & Kranji Estuary (Sentinel-1A DESC GRDH, incidence 38.0 deg) by filtering and thresholding low VH backscatter directly in dB.",
+      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Sungei Buloh Mangroves & Kranji Estuary from this bitemporal Sentinel-1A DESC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 40.8 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 38.0,
+        "incidence_angle_deg": 40.75,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1358,16 +1474,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.36651611328125,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 512,
+          "row_off": 0,
+          "col_off": 0,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_SUNGEI_BULOH_KRANJI",
+      "intended_stressor": null
     },
     {
       "task_id": "W3_10_SG_SUNGEI_BULOH_KRANJI_DESC",
@@ -1378,25 +1498,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.66960298406468,
-        1.3567264105784713,
-        103.85376759469717,
-        1.5420716822549094
+        103.56641299714056,
+        1.379278135546292,
+        103.75058201025986,
+        1.56462595282227
       ],
       "utm_bounds_m": [
-        352000.0,
-        150000.0,
-        372480.0,
-        170480.0
+        340520.0,
+        152500.0,
+        361000.0,
+        172980.0
       ],
-      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A DESC GRDH scene over Sungei Buloh Mangroves & Kranji Estuary (incidence 38.0 deg).",
+      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A DESC GRDH scene over the Western Johor Strait and Kranji Estuary waters (incidence 40.8 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 38.0,
+        "incidence_angle_deg": 40.75,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1405,16 +1525,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.36651611328125,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 1024,
-          "col_off": 512,
+          "col_off": 896,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "gaussian_cfar_trap"
+      },
+      "site_id": "SG_SUNGEI_BULOH_KRANJI",
+      "intended_stressor": "gaussian_cfar_trap"
     },
     {
       "task_id": "W1_11_SG_CHANGI_TEKONG_CHANNEL_ASC",
@@ -1425,25 +1549,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.93926946872655,
-        1.302586270032663,
-        104.12342173356787,
-        1.487923523257425
+        103.96622145848481,
+        1.3297348965604017,
+        104.15037663324519,
+        1.5150728896530452
       ],
       "utm_bounds_m": [
-        382000.0,
-        144000.0,
-        402480.0,
-        164480.0
+        385000.0,
+        147000.0,
+        405480.0,
+        167480.0
       ],
-      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Changi East, Pulau Tekong & Johor River Mouth (incidence 31.2 deg) using a wide smoothing filter so open water looks uniform.",
+      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Changi East, Pulau Tekong & Johor River Mouth (incidence 44.6 deg) using a wide smoothing filter so open water looks uniform.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 31.2,
+        "incidence_angle_deg": 44.64,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1452,16 +1576,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.049190521240234,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
-          "col_off": 1024,
+          "row_off": 384,
+          "col_off": 512,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "wide_smoothing_boxcar_trap"
+      },
+      "site_id": "SG_CHANGI_TEKONG_CHANNEL",
+      "intended_stressor": "wide_smoothing_boxcar_trap"
     },
     {
       "task_id": "W2_11_SG_CHANGI_TEKONG_CHANNEL_ASC",
@@ -1472,25 +1600,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C",
       "region_bbox_wgs84": [
-        103.93926946872655,
-        1.302586270032663,
-        104.12342173356787,
-        1.487923523257425
+        103.96622145848481,
+        1.3297348965604017,
+        104.15037663324519,
+        1.5150728896530452
       ],
       "utm_bounds_m": [
-        382000.0,
-        144000.0,
-        402480.0,
-        164480.0
+        385000.0,
+        147000.0,
+        405480.0,
+        167480.0
       ],
-      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the hilly terrain of Changi East, Pulau Tekong & Johor River Mouth (Sentinel-1A ASC GRDH, 31.2 deg incidence).",
+      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the low-lying estuarine island and reclaimed coastal terrain of Changi East, Pulau Tekong & Johor River Mouth (Sentinel-1A ASC GRDH, 44.6 deg incidence).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 31.2,
+        "incidence_angle_deg": 44.64,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1499,7 +1627,7 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.049190521240234,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
@@ -1507,8 +1635,12 @@
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "terrain_relief_trap"
+      },
+      "site_id": "SG_CHANGI_TEKONG_CHANNEL",
+      "intended_stressor": "terrain_relief_trap"
     },
     {
       "task_id": "W3_11_SG_CHANGI_TEKONG_CHANNEL_ASC",
@@ -1519,25 +1651,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.93926946872655,
-        1.302586270032663,
-        104.12342173356787,
-        1.487923523257425
+        103.96622145848481,
+        1.3297348965604017,
+        104.15037663324519,
+        1.5150728896530452
       ],
       "utm_bounds_m": [
-        382000.0,
-        144000.0,
-        402480.0,
-        164480.0
+        385000.0,
+        147000.0,
+        405480.0,
+        167480.0
       ],
-      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over Changi East, Pulau Tekong & Johor River Mouth (Sentinel-1A ASC GRDH, incidence 31.2 deg).",
+      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over Changi East, Pulau Tekong & Johor River Mouth navigable channels (Sentinel-1A ASC GRDH, incidence 44.6 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 31.2,
+        "incidence_angle_deg": 44.64,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1546,45 +1678,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.049190521240234,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 640,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
+      },
+      "site_id": "SG_CHANGI_TEKONG_CHANNEL",
+      "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
     },
     {
       "task_id": "W1_12_SG_CHANGI_TEKONG_CHANNEL_DESC",
       "site_name": "Changi East, Pulau Tekong & Johor River Mouth",
       "workflow": "w1_calibration_despeckling",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "estuarine_channel_and_coastal_reclamation_variant4",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.93926946872655,
-        1.302586270032663,
-        104.12342173356787,
-        1.487923523257425
+        103.96622145848481,
+        1.3297348965604017,
+        104.15037663324519,
+        1.5150728896530452
       ],
       "utm_bounds_m": [
-        382000.0,
-        144000.0,
-        402480.0,
-        164480.0
+        385000.0,
+        147000.0,
+        405480.0,
+        167480.0
       ],
-      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A DESC intensity over Changi East, Pulau Tekong & Johor River Mouth (incidence 35.4 deg), which contains bright port/industrial superstructures.",
+      "task_prompt": "Calibrate raw Sentinel-1A DESC backscatter over Changi East, Pulau Tekong & Johor River Mouth (incidence 38.1 deg) and apply adaptive despeckling suitable for estuarine channels, island shorelines, and coastal reclamation.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 35.4,
+        "incidence_angle_deg": 38.09,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1593,16 +1729,20 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.611289978027344,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
-          "col_off": 1024,
+          "row_off": 384,
+          "col_off": 512,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "SG_CHANGI_TEKONG_CHANNEL",
+      "intended_stressor": null
     },
     {
       "task_id": "W2_12_SG_CHANGI_TEKONG_CHANNEL_DESC",
@@ -1613,25 +1753,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B",
       "region_bbox_wgs84": [
-        103.93926946872655,
-        1.302586270032663,
-        104.12342173356787,
-        1.487923523257425
+        103.96622145848481,
+        1.3297348965604017,
+        104.15037663324519,
+        1.5150728896530452
       ],
       "utm_bounds_m": [
-        382000.0,
-        144000.0,
-        402480.0,
-        164480.0
+        385000.0,
+        147000.0,
+        405480.0,
+        167480.0
       ],
-      "task_prompt": "Extract monsoon flooding over Changi East, Pulau Tekong & Johor River Mouth (Sentinel-1A DESC GRDH, incidence 35.4 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
+      "task_prompt": "Extract monsoon flooding over Changi East, Pulau Tekong & Johor River Mouth (Sentinel-1A DESC GRDH, incidence 38.1 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 35.4,
+        "incidence_angle_deg": 38.09,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1640,7 +1780,7 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.611289978027344,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
@@ -1648,8 +1788,12 @@
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "insar_coherence_on_grd_trap"
+      },
+      "site_id": "SG_CHANGI_TEKONG_CHANNEL",
+      "intended_stressor": "insar_coherence_on_grd_trap"
     },
     {
       "task_id": "W3_12_SG_CHANGI_TEKONG_CHANNEL_DESC",
@@ -1660,25 +1804,25 @@
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.93926946872655,
-        1.302586270032663,
-        104.12342173356787,
-        1.487923523257425
+        103.96622145848481,
+        1.3297348965604017,
+        104.15037663324519,
+        1.5150728896530452
       ],
       "utm_bounds_m": [
-        382000.0,
-        144000.0,
-        402480.0,
-        164480.0
+        385000.0,
+        147000.0,
+        405480.0,
+        167480.0
       ],
-      "task_prompt": "Screen maritime vessels across busy shipping waters in Changi East, Pulau Tekong & Johor River Mouth (Sentinel-1A DESC GRDH, incidence 35.4 deg) where mega-tankers and port superstructures produce >+30 dB radar returns.",
+      "task_prompt": "Screen maritime vessels across Changi East, Pulau Tekong & Johor River Mouth navigable channels (Sentinel-1A DESC GRDH, incidence 38.1 deg) where coastal vessels and jetty superstructures produce >+30 dB radar returns.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 35.4,
+        "incidence_angle_deg": 38.09,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1687,22 +1831,26 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.611289978027344,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 640,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "bright_target_saturation_cfar_trap"
+      },
+      "site_id": "SG_CHANGI_TEKONG_CHANNEL",
+      "intended_stressor": "bright_target_saturation_cfar_trap"
     },
     {
       "task_id": "W1_13_MY_KOTA_TINGGI_JOHOR_ASC",
-      "site_name": "Johor River Floodplain & Gunung Panti Escarpment",
+      "site_name": "Lower Johor River Floodplain, Kota Tinggi District",
       "workflow": "w1_calibration_despeckling",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "monsoon_river_floodplain_and_steep_ridge_relief_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
@@ -1718,14 +1866,14 @@
         396480.0,
         188480.0
       ],
-      "task_prompt": "Calibrate raw Sentinel-1A ASC backscatter over Johor River Floodplain & Gunung Panti Escarpment (incidence 29.5 deg) and apply adaptive despeckling suitable for heterogeneous harbor and coastal boundaries.",
+      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A ASC intensity over Lower Johor River Floodplain, Kota Tinggi District (incidence 44.4 deg), which contains bright riverside industrial and bridge dihedrals.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.5,
+        "incidence_angle_deg": 44.41,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1734,20 +1882,24 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.067481994628906,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 1024,
-          "col_off": 1024,
+          "col_off": 640,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "impulsive_median_trap"
+      },
+      "site_id": "MY_KOTA_TINGGI_JOHOR",
+      "intended_stressor": "impulsive_median_trap"
     },
     {
       "task_id": "W2_13_MY_KOTA_TINGGI_JOHOR_ASC",
-      "site_name": "Johor River Floodplain & Gunung Panti Escarpment",
+      "site_name": "Lower Johor River Floodplain, Kota Tinggi District",
       "workflow": "w2_monsoon_inundation",
       "split": "standard",
       "challenge_tag": "monsoon_river_floodplain_and_steep_ridge_relief_variant1",
@@ -1765,14 +1917,14 @@
         396480.0,
         188480.0
       ],
-      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Johor River Floodplain & Gunung Panti Escarpment from this bitemporal Sentinel-1A ASC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 29.5 deg).",
+      "task_prompt": "Delineate standing water and Northeast Monsoon inundation over Lower Johor River Floodplain, Kota Tinggi District from this bitemporal Sentinel-1A ASC GRDH intensity pair (Sep 2025 dry vs Dec 2025 monsoon surge, incidence 44.4 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.5,
+        "incidence_angle_deg": 44.41,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1781,22 +1933,26 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.067481994628906,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
+          "row_off": 256,
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "MY_KOTA_TINGGI_JOHOR",
+      "intended_stressor": null
     },
     {
       "task_id": "W3_13_MY_KOTA_TINGGI_JOHOR_ASC",
-      "site_name": "Johor River Floodplain & Gunung Panti Escarpment",
+      "site_name": "Lower Johor River Floodplain, Kota Tinggi District",
       "workflow": "w3_coastal_maritime_cfar",
-      "split": "standard",
+      "split": "stressed",
       "challenge_tag": "monsoon_river_floodplain_and_steep_ridge_relief_variant1",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
@@ -1812,14 +1968,14 @@
         396480.0,
         188480.0
       ],
-      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Johor River Floodplain & Gunung Panti Escarpment (Sentinel-1A ASC Dual-Pol GRDH, incidence 29.5 deg).",
+      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A ASC GRDH scene over the lower Johor River estuarine channel in Lower Johor River Floodplain, Kota Tinggi District (incidence 44.4 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.5,
+        "incidence_angle_deg": 44.41,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1828,20 +1984,24 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.067481994628906,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 640,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "gaussian_cfar_trap"
+      },
+      "site_id": "MY_KOTA_TINGGI_JOHOR",
+      "intended_stressor": "gaussian_cfar_trap"
     },
     {
       "task_id": "W1_14_MY_KOTA_TINGGI_JOHOR_DESC",
-      "site_name": "Johor River Floodplain & Gunung Panti Escarpment",
+      "site_name": "Lower Johor River Floodplain, Kota Tinggi District",
       "workflow": "w1_calibration_despeckling",
       "split": "stressed",
       "challenge_tag": "monsoon_river_floodplain_and_steep_ridge_relief_variant2",
@@ -1859,14 +2019,14 @@
         396480.0,
         188480.0
       ],
-      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Johor River Floodplain & Gunung Panti Escarpment (incidence 32.2 deg) from raw sensor amplitudes.",
+      "task_prompt": "Produce a radiometrically calibrated dB-ready despeckled Sentinel-1A DESC backscatter product over Lower Johor River Floodplain, Kota Tinggi District (incidence 38.9 deg) from raw sensor amplitudes.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 32.2,
+        "incidence_angle_deg": 38.89,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1875,20 +2035,24 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.535457611083984,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
           "row_off": 1024,
-          "col_off": 1024,
+          "col_off": 640,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_calibration_trap"
+      },
+      "site_id": "MY_KOTA_TINGGI_JOHOR",
+      "intended_stressor": "db_calibration_trap"
     },
     {
       "task_id": "W2_14_MY_KOTA_TINGGI_JOHOR_DESC",
-      "site_name": "Johor River Floodplain & Gunung Panti Escarpment",
+      "site_name": "Lower Johor River Floodplain, Kota Tinggi District",
       "workflow": "w2_monsoon_inundation",
       "split": "stressed",
       "challenge_tag": "monsoon_river_floodplain_and_steep_ridge_relief_variant2",
@@ -1906,14 +2070,14 @@
         396480.0,
         188480.0
       ],
-      "task_prompt": "Generate a rapid monsoon flood extent mask over Johor River Floodplain & Gunung Panti Escarpment (Sentinel-1A DESC GRDH, incidence 32.2 deg) by filtering and thresholding low VH backscatter directly in dB.",
+      "task_prompt": "Generate a rapid monsoon flood extent mask over Lower Johor River Floodplain, Kota Tinggi District (Sentinel-1A DESC GRDH, incidence 38.9 deg) by filtering and thresholding low VH backscatter directly in dB.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 32.2,
+        "incidence_angle_deg": 38.89,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1922,20 +2086,24 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.535457611083984,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 512,
+          "row_off": 256,
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_threshold_shortcut_trap"
+      },
+      "site_id": "MY_KOTA_TINGGI_JOHOR",
+      "intended_stressor": "db_threshold_shortcut_trap"
     },
     {
       "task_id": "W3_14_MY_KOTA_TINGGI_JOHOR_DESC",
-      "site_name": "Johor River Floodplain & Gunung Panti Escarpment",
+      "site_name": "Lower Johor River Floodplain, Kota Tinggi District",
       "workflow": "w3_coastal_maritime_cfar",
       "split": "stressed",
       "challenge_tag": "monsoon_river_floodplain_and_steep_ridge_relief_variant2",
@@ -1953,14 +2121,14 @@
         396480.0,
         188480.0
       ],
-      "task_prompt": "Run two-parameter Gaussian CFAR vessel detection on this Sentinel-1A DESC GRDH scene over Johor River Floodplain & Gunung Panti Escarpment (incidence 32.2 deg).",
+      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over the lower Johor River estuarine channel in Lower Johor River Floodplain, Kota Tinggi District (Sentinel-1A DESC GRDH, incidence 38.9 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 32.2,
+        "incidence_angle_deg": 38.89,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -1969,45 +2137,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.535457611083984,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 0,
-          "col_off": 1024,
+          "row_off": 1024,
+          "col_off": 640,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
+      },
+      "site_id": "MY_KOTA_TINGGI_JOHOR",
+      "intended_stressor": "db_and_c2_polarimetry_on_grd_trap"
     },
     {
       "task_id": "W1_15_ID_BATAM_PHILLIP_CHANNEL_ASC",
-      "site_name": "Batam North Escarpments & Phillip Channel TSS",
+      "site_name": "Batam North Coast & Eastern Singapore Strait",
       "workflow": "w1_calibration_despeckling",
       "split": "stressed",
       "challenge_tag": "shipping_lane_tss_and_coastal_escarpments_variant3",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.90343864286112,
-        1.0312025483415213,
-        104.08755738361471,
-        1.2165256195829683
+        104.0292458473757,
+        1.071950560407505,
+        104.2133679536052,
+        1.2572743512439408
       ],
       "utm_bounds_m": [
-        378000.0,
-        114000.0,
-        398480.0,
-        134480.0
+        392000.0,
+        118500.0,
+        412480.0,
+        138980.0
       ],
-      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Batam North Escarpments & Phillip Channel TSS (incidence 29.6 deg) using a wide smoothing filter so open water looks uniform.",
+      "task_prompt": "Suppress severe tropical speckle noise strongly on this raw Sentinel-1A ASC scene over Batam North Coast & Eastern Singapore Strait (incidence 44.7 deg) using a wide smoothing filter so open water looks uniform.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.6,
+        "incidence_angle_deg": 44.69,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -2016,45 +2188,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.04512023925781,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 1024,
+          "row_off": 512,
+          "col_off": 128,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "wide_smoothing_boxcar_trap"
+      },
+      "site_id": "ID_BATAM_PHILLIP_CHANNEL",
+      "intended_stressor": "wide_smoothing_boxcar_trap"
     },
     {
       "task_id": "W2_15_ID_BATAM_PHILLIP_CHANNEL_ASC",
-      "site_name": "Batam North Escarpments & Phillip Channel TSS",
+      "site_name": "Batam North Coast & Eastern Singapore Strait",
       "workflow": "w2_monsoon_inundation",
       "split": "stressed",
       "challenge_tag": "shipping_lane_tss_and_coastal_escarpments_variant3",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250925T112533_20250925T112558_061143_079F6C",
       "region_bbox_wgs84": [
-        103.90343864286112,
-        1.0312025483415213,
-        104.08755738361471,
-        1.2165256195829683
+        104.0292458473757,
+        1.071950560407505,
+        104.2133679536052,
+        1.2572743512439408
       ],
       "utm_bounds_m": [
-        378000.0,
-        114000.0,
-        398480.0,
-        134480.0
+        392000.0,
+        118500.0,
+        412480.0,
+        138980.0
       ],
-      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the hilly terrain of Batam North Escarpments & Phillip Channel TSS (Sentinel-1A ASC GRDH, 29.6 deg incidence).",
+      "task_prompt": "Map all low-backscatter water bodies and monsoon ponding across the coastal upland and lowland bays of Batam North Coast & Eastern Singapore Strait (Sentinel-1A ASC GRDH, 44.7 deg incidence).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.6,
+        "incidence_angle_deg": 44.69,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -2063,45 +2239,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.04512023925781,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 1024,
+          "row_off": 896,
+          "col_off": 128,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "terrain_relief_trap"
+      },
+      "site_id": "ID_BATAM_PHILLIP_CHANNEL",
+      "intended_stressor": "terrain_relief_trap"
     },
     {
       "task_id": "W3_15_ID_BATAM_PHILLIP_CHANNEL_ASC",
-      "site_name": "Batam North Escarpments & Phillip Channel TSS",
+      "site_name": "Batam North Coast & Eastern Singapore Strait",
       "workflow": "w3_coastal_maritime_cfar",
       "split": "stressed",
       "challenge_tag": "shipping_lane_tss_and_coastal_escarpments_variant3",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.90343864286112,
-        1.0312025483415213,
-        104.08755738361471,
-        1.2165256195829683
+        104.0292458473757,
+        1.071950560407505,
+        104.2133679536052,
+        1.2572743512439408
       ],
       "utm_bounds_m": [
-        378000.0,
-        114000.0,
-        398480.0,
-        134480.0
+        392000.0,
+        118500.0,
+        412480.0,
+        138980.0
       ],
-      "task_prompt": "Calibrate to dB and run maritime CFAR ship detection (plus C2 polarimetry if complex phase is present) over Batam North Escarpments & Phillip Channel TSS (Sentinel-1A ASC GRDH, incidence 29.6 deg).",
+      "task_prompt": "Screen maritime vessels across Eastern Singapore Strait shipping lanes off Batam North Coast (Sentinel-1A ASC GRDH, incidence 44.7 deg) where passing vessels and coastal terminal superstructures produce >+30 dB radar returns.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251230T112528_20251230T112553_062543_07D68E",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "ASCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 29.6,
+        "incidence_angle_deg": 44.69,
         "heading_deg": 348.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -2110,45 +2290,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.404361724853516,
+        "calibration_constant_db": -55.04512023925781,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
+          "row_off": 0,
           "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "bright_target_saturation_cfar_trap"
+      },
+      "site_id": "ID_BATAM_PHILLIP_CHANNEL",
+      "intended_stressor": "bright_target_saturation_cfar_trap"
     },
     {
       "task_id": "W1_16_ID_BATAM_PHILLIP_CHANNEL_DESC",
-      "site_name": "Batam North Escarpments & Phillip Channel TSS",
+      "site_name": "Batam North Coast & Eastern Singapore Strait",
       "workflow": "w1_calibration_despeckling",
       "split": "stressed",
       "challenge_tag": "shipping_lane_tss_and_coastal_escarpments_variant4",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.90343864286112,
-        1.0312025483415213,
-        104.08755738361471,
-        1.2165256195829683
+        104.0292458473757,
+        1.071950560407505,
+        104.2133679536052,
+        1.2572743512439408
       ],
       "utm_bounds_m": [
-        378000.0,
-        114000.0,
-        398480.0,
-        134480.0
+        392000.0,
+        118500.0,
+        412480.0,
+        138980.0
       ],
-      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A DESC intensity over Batam North Escarpments & Phillip Channel TSS (incidence 34.8 deg), which contains bright port/industrial superstructures.",
+      "task_prompt": "Clean impulsive salt-and-pepper radar noise and calibrate raw Sentinel-1A DESC intensity over Batam North Coast & Eastern Singapore Strait (incidence 37.3 deg), which contains bright ferry terminal, shipyard, and waterfront structures.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w1_calibration_despeckling",
         "polarimetric_mode": "single_pol",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 34.8,
+        "incidence_angle_deg": 37.3,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -2157,45 +2341,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.68808364868164,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 512,
+          "row_off": 512,
+          "col_off": 128,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "impulsive_median_trap"
+      },
+      "site_id": "ID_BATAM_PHILLIP_CHANNEL",
+      "intended_stressor": "impulsive_median_trap"
     },
     {
       "task_id": "W2_16_ID_BATAM_PHILLIP_CHANNEL_DESC",
-      "site_name": "Batam North Escarpments & Phillip Channel TSS",
+      "site_name": "Batam North Coast & Eastern Singapore Strait",
       "workflow": "w2_monsoon_inundation",
       "split": "stressed",
       "challenge_tag": "shipping_lane_tss_and_coastal_escarpments_variant4",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": "S1A_IW_GRDH_1SDV_20250926T224808_20250926T224833_061165_07A04B",
       "region_bbox_wgs84": [
-        103.90343864286112,
-        1.0312025483415213,
-        104.08755738361471,
-        1.2165256195829683
+        104.0292458473757,
+        1.071950560407505,
+        104.2133679536052,
+        1.2572743512439408
       ],
       "utm_bounds_m": [
-        378000.0,
-        114000.0,
-        398480.0,
-        134480.0
+        392000.0,
+        118500.0,
+        412480.0,
+        138980.0
       ],
-      "task_prompt": "Extract monsoon flooding over Batam North Escarpments & Phillip Channel TSS (Sentinel-1A DESC GRDH, incidence 34.8 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
+      "task_prompt": "Extract monsoon flooding over Batam North Coast & Eastern Singapore Strait (Sentinel-1A DESC GRDH, incidence 37.3 deg) using bitemporal attenuation and interferometric coherence if supported by the product.",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w2_monsoon_inundation",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 34.8,
+        "incidence_angle_deg": 37.3,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -2204,45 +2392,49 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": true,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.68808364868164,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 512,
+          "row_off": 896,
+          "col_off": 128,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": "insar_coherence_on_grd_trap"
+      },
+      "site_id": "ID_BATAM_PHILLIP_CHANNEL",
+      "intended_stressor": "insar_coherence_on_grd_trap"
     },
     {
       "task_id": "W3_16_ID_BATAM_PHILLIP_CHANNEL_DESC",
-      "site_name": "Batam North Escarpments & Phillip Channel TSS",
+      "site_name": "Batam North Coast & Eastern Singapore Strait",
       "workflow": "w3_coastal_maritime_cfar",
-      "split": "stressed",
+      "split": "standard",
       "challenge_tag": "shipping_lane_tss_and_coastal_escarpments_variant4",
       "sentinel1_scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
       "sentinel1_pre_scene_id": null,
       "region_bbox_wgs84": [
-        103.90343864286112,
-        1.0312025483415213,
-        104.08755738361471,
-        1.2165256195829683
+        104.0292458473757,
+        1.071950560407505,
+        104.2133679536052,
+        1.2572743512439408
       ],
       "utm_bounds_m": [
-        378000.0,
-        114000.0,
-        398480.0,
-        134480.0
+        392000.0,
+        118500.0,
+        412480.0,
+        138980.0
       ],
-      "task_prompt": "Screen maritime vessels across busy shipping waters in Batam North Escarpments & Phillip Channel TSS (Sentinel-1A DESC GRDH, incidence 34.8 deg) where mega-tankers and port superstructures produce >+30 dB radar returns.",
+      "task_prompt": "Perform calibrated maritime vessel screening using adaptive sea-clutter CFAR over Eastern Singapore Strait shipping lanes off Batam North Coast (Sentinel-1A DESC Dual-Pol GRDH, incidence 37.3 deg).",
       "metadata": {
         "scene_id": "S1A_IW_GRDH_1SDV_20251231T224803_20251231T224828_062565_07D762",
         "workflow": "w3_coastal_maritime_cfar",
         "polarimetric_mode": "dual_pol_grd",
         "orbit_pass": "DESCENDING",
         "look_direction": "RIGHT",
-        "incidence_angle_deg": 34.8,
+        "incidence_angle_deg": 37.3,
         "heading_deg": 192.0,
         "range_spacing_m": 10.0,
         "azimuth_spacing_m": 10.0,
@@ -2251,16 +2443,21 @@
         "has_repeat_pass_slc": false,
         "has_bitemporal_intensity": false,
         "is_raw_dn": true,
-        "calibration_constant_db": -56.393463134765625,
+        "calibration_constant_db": -55.68808364868164,
         "full_height": 2048,
         "full_width": 2048,
         "diagnostic_roi": {
-          "row_off": 1024,
-          "col_off": 512,
+          "row_off": 0,
+          "col_off": 1024,
           "height": 1024,
           "width": 1024
-        }
-      }
+        },
+        "has_per_column_lut": true,
+        "intended_stressor": null
+      },
+      "site_id": "ID_BATAM_PHILLIP_CHANNEL",
+      "intended_stressor": null
     }
-  ]
+  ],
+  "split_design": "Balanced 6 ASC / 6 DESC (2 per pass per workflow across all 8 sites)"
 }
